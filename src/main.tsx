@@ -1318,7 +1318,7 @@ async function run(): Promise<CommanderCommand> {
   program
     .name('claude')
     .description(
-      `Claude Code - starts an interactive session by default, use -p/--print for non-interactive output`,
+      `My Claude Code - starts an interactive session by default, use -p/--print for non-interactive output`,
     )
     .argument('[prompt]', 'Your prompt', String)
     // Subcommands inherit helpOption via commander's copyInheritedSettings —
@@ -5192,7 +5192,7 @@ async function run(): Promise<CommanderCommand> {
       }
     })
     .version(
-      `${MACRO.VERSION} (Claude Code)`,
+      `${MACRO.VERSION} (My Claude Code)`,
       '-v, --version',
       'Output the version number',
     )

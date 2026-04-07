@@ -34,20 +34,23 @@ type Segments = {
   r2R: string
 }
 
+// Cat poses — same 9-col budget as the original robot.
+// Row 0: ears  (/\ /\)
+// Row 1: face with eyes (bg-filled)
+// Row 2: paws
 const POSES: Record<ClawdPose, Segments> = {
-  default: { r1L: ' ▐', r1E: '▛███▜', r1R: '▌', r2L: '▝▜', r2R: '▛▘' },
-  'look-left': { r1L: ' ▐', r1E: '▟███▟', r1R: '▌', r2L: '▝▜', r2R: '▛▘' },
-  'look-right': { r1L: ' ▐', r1E: '▙███▙', r1R: '▌', r2L: '▝▜', r2R: '▛▘' },
-  'arms-up': { r1L: '▗▟', r1E: '▛███▜', r1R: '▙▖', r2L: ' ▜', r2R: '▛ ' },
+  default:     { r1L: '▟▙', r1E: '▛███▜', r1R: '▟▙', r2L: '▝▜', r2R: '▛▘' },
+  'look-left': { r1L: '▟▙', r1E: '▟███▟', r1R: '▟▙', r2L: '▝▜', r2R: '▛▘' },
+  'look-right':{ r1L: '▟▙', r1E: '▙███▙', r1R: '▟▙', r2L: '▝▜', r2R: '▛▘' },
+  'arms-up':   { r1L: '▟▙', r1E: '▛███▜', r1R: '▟▙', r2L: ' ▜', r2R: '▛ ' },
 }
 
-// Apple Terminal uses a bg-fill trick (see below), so only eye poses make
-// sense. Arm poses fall back to default.
+// Apple Terminal cat eyes
 const APPLE_EYES: Record<ClawdPose, string> = {
-  default: ' ▗   ▖ ',
-  'look-left': ' ▘   ▘ ',
+  default:      ' ▗   ▖ ',
+  'look-left':  ' ▘   ▘ ',
   'look-right': ' ▝   ▝ ',
-  'arms-up': ' ▗   ▖ ',
+  'arms-up':    ' ▗   ▖ ',
 }
 
 export function Clawd({ pose = 'default' }: Props = {}): React.ReactNode {
@@ -57,13 +60,15 @@ export function Clawd({ pose = 'default' }: Props = {}): React.ReactNode {
   const p = POSES[pose]
   return (
     <Box flexDirection="column">
+      {/* ears row */}
+      <Text color="clawd_body">{p.r1L}     {p.r1R}</Text>
+      {/* face row */}
       <Text>
-        <Text color="clawd_body">{p.r1L}</Text>
         <Text color="clawd_body" backgroundColor="clawd_background">
           {p.r1E}
         </Text>
-        <Text color="clawd_body">{p.r1R}</Text>
       </Text>
+      {/* body row */}
       <Text>
         <Text color="clawd_body">{p.r2L}</Text>
         <Text color="clawd_body" backgroundColor="clawd_background">
@@ -71,6 +76,7 @@ export function Clawd({ pose = 'default' }: Props = {}): React.ReactNode {
         </Text>
         <Text color="clawd_body">{p.r2R}</Text>
       </Text>
+      {/* paws */}
       <Text color="clawd_body">
         {'  '}▘▘ ▝▝{'  '}
       </Text>
@@ -79,11 +85,10 @@ export function Clawd({ pose = 'default' }: Props = {}): React.ReactNode {
 }
 
 function AppleTerminalClawd({ pose }: { pose: ClawdPose }): React.ReactNode {
-  // Apple's Terminal renders vertical space between chars by default.
-  // It does NOT render vertical space between background colors
-  // so we use background color to draw the main shape.
+  // Apple's Terminal: use background-color fills for the body shape.
   return (
     <Box flexDirection="column" alignItems="center">
+      <Text color="clawd_body">▟▙   ▟▙</Text>
       <Text>
         <Text color="clawd_body">▗</Text>
         <Text color="clawd_background" backgroundColor="clawd_body">
