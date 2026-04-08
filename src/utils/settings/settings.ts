@@ -928,6 +928,27 @@ export function getUseAutoModeDuringPlan(): boolean {
 }
 
 /**
+ * Get autonomous mode configuration from settings.
+ * Returns default values if not configured.
+ */
+export function getAutonomousModeConfig(): {
+  maxRetries: number
+  maxTurns: number
+  maxBudgetUsd: number
+  requirePlanApproval: boolean
+} {
+  const settings = getInitialSettings()
+  const autonomousMode = settings.autonomousMode
+
+  return {
+    maxRetries: autonomousMode?.maxRetries ?? 3,
+    maxTurns: autonomousMode?.maxTurns ?? 50,
+    maxBudgetUsd: autonomousMode?.maxBudgetUsd ?? 10.0,
+    requirePlanApproval: autonomousMode?.requirePlanApproval ?? true,
+  }
+}
+
+/**
  * Returns the merged autoMode config from trusted settings sources.
  * Only available when TRANSCRIPT_CLASSIFIER is active; returns undefined otherwise.
  * projectSettings is intentionally excluded — a malicious project could

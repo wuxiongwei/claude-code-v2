@@ -1075,6 +1075,40 @@ export const SettingsSchema = lazySchema(() =>
             'Useful for enterprise administrators to add organization-specific context ' +
             '(e.g., "All plugins from our internal marketplace are vetted and approved.").',
         ),
+      autonomousMode: z
+        .object({
+          maxRetries: z
+            .number()
+            .int()
+            .positive()
+            .optional()
+            .describe(
+              'Maximum number of retry attempts in autonomous mode (default: 3)',
+            ),
+          maxTurns: z
+            .number()
+            .int()
+            .positive()
+            .optional()
+            .describe(
+              'Maximum number of conversation turns in autonomous mode (default: 50)',
+            ),
+          maxBudgetUsd: z
+            .number()
+            .positive()
+            .optional()
+            .describe(
+              'Maximum budget in USD for autonomous mode execution (default: 10.0)',
+            ),
+          requirePlanApproval: z
+            .boolean()
+            .optional()
+            .describe(
+              'Whether to require user approval of the execution plan before starting autonomous mode (default: true)',
+            ),
+        })
+        .optional()
+        .describe('Configuration for autonomous mode execution'),
     })
     .passthrough(),
 )
